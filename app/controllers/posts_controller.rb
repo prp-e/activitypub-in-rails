@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+  include ActivityPubResponse
   before_action :authenticate_user!, only: :create
 
   def index
@@ -8,6 +9,8 @@ class PostsController < ApplicationController
 
   def show
     @post = Post.find_by!(public_id: params[:public_id])
+    response.headers["Vary"] = "Accept"
+    render_activity_pub(ActivityPub::Documents.note(@post)) if activity_pub_request?
   end
 
   def create

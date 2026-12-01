@@ -1,5 +1,9 @@
 <% content_for :title, "@#{@user.username} · ActivityPub in Rails" %>
 <h1>@<%= @user.username %></h1>
+<% content_for :head do %>
+  <%= tag.link rel: "alternate", type: ActivityPub::Documents::MEDIA_TYPE, href: ActivityPub::Documents.actor_id(@user) %>
+<% end %>
+<p class="muted federation-handle"><%= ActivityPub::Documents.handle(@user) %></p>
 <section class="timeline" aria-label="Recent posts">
   <%= render @posts %>
   <% if @posts.empty? %><p class="muted">No posts yet.</p><% end %>

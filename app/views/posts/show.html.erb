@@ -1,3 +1,7 @@
 <% content_for :title, "Post by @#{@post.user.username} · ActivityPub in Rails" %>
 <h1>Post</h1>
 <%= render @post %>
+<% content_for :head do %>
+  <%= tag.link rel: "alternate", type: ActivityPub::Documents::MEDIA_TYPE,
+    href: ActivityPub::Documents.url(post_path(@post)) %>
+<% end %>
