@@ -23,9 +23,14 @@ Set `PGHOST`, `PGPORT`, `PGUSER`, or `PGPASSWORD` to override those settings.
 
 ## Try it with Mastodon
 
-Install [cloudflared](https://developers.cloudflare.com/tunnel/downloads/), then
-start a [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+Install the [native cloudflared client](https://developers.cloudflare.com/tunnel/downloads/),
+then start a [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 in its own terminal.
+
+Run `command -v cloudflared` to check which executable your shell selects. If
+it points into an NVM directory, your shell is selecting the npm wrapper. Use
+the native executable's full path in the command below, such as
+`/usr/local/bin/cloudflared` on macOS with Intel Homebrew.
 
 ```sh
 cloudflared tunnel --url http://127.0.0.1:3000
