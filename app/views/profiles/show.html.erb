@@ -1,0 +1,6 @@
+<% content_for :title, "@#{@user.username} · ActivityPub in Rails" %>
+<h1>@<%= @user.username %></h1>
+<section class="timeline" aria-label="Recent posts">
+  <%= render @posts %>
+  <% if @posts.empty? %><p class="muted">No posts yet.</p><% end %>
+</section>

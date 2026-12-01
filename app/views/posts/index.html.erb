@@ -1,0 +1,20 @@
+<h1>Public timeline</h1>
+<% if user_signed_in? %>
+  <%= form_with model: @post, class: "composer" do |form| %>
+    <% if @post.errors.any? %>
+      <p role="alert" class="error"><%= @post.errors.full_messages.to_sentence %></p>
+    <% end %>
+    <%= form.label :body, "Write a post" %>
+    <%= form.text_area :body, rows: 4, maxlength: Post::MAX_LENGTH, required: true,
+      aria: { describedby: "post-limit" } %>
+    <div class="composer-footer">
+      <small id="post-limit"><%= Post::MAX_LENGTH %> characters · Public</small>
+      <%= form.submit "Post" %>
+    </div>
+  <% end %>
+<% end %>
+
+<section class="timeline" aria-label="Recent posts">
+  <%= render @posts %>
+  <% if @posts.empty? %><p class="muted">No posts yet.</p><% end %>
+</section>
