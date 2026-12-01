@@ -6,7 +6,7 @@ end)
 
 local_http = !Rails.env.production? && origin.scheme == "http" && origin.host == "localhost"
 unless (origin.scheme == "https" || local_http) && origin.host.present? &&
-    origin.userinfo.nil? && origin.query.nil? && origin.fragment.nil? && ["", "/"].include?(origin.path)
+    origin.userinfo.nil? && origin.query.nil? && origin.fragment.nil? && [ "", "/" ].include?(origin.path)
   raise ArgumentError, "ACTIVITYPUB_ORIGIN must be an HTTPS origin (without a path)"
 end
 
