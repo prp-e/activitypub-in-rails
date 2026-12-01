@@ -39,3 +39,4 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
 end
 gem "devise", "~> 5.0"
+gem "ssrf_filter", "~> 1.5"

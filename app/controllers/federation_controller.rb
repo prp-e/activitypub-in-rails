@@ -47,7 +47,13 @@ class FederationController < ApplicationController
   end
 
   def followers
-    render_empty_collection("followers")
+    user = User.find_by!(username: params[:username])
+    count = user.activity_pub_followers.active.count
+    render_activity_pub(
+      "@context" => ActivityPub::Documents::CONTEXT,
+      id: "#{ActivityPub::Documents.actor_id(user)}/followers",
+      type: "OrderedCollection", totalItems: count
+    )
   end
 
   def following

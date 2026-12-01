@@ -7,6 +7,7 @@ class User < ApplicationRecord
   attr_readonly :username
 
   has_many :posts, inverse_of: :user
+  has_many :activity_pub_followers, dependent: :destroy
 
   def activity_pub_key
     return OpenSSL::PKey::RSA.new(activity_pub_private_key) if activity_pub_private_key.present?
