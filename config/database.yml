@@ -1,0 +1,23 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+local: &local
+  <<: *default
+  host: <%= ENV.fetch("PGHOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("PGPORT", 5432) %>
+  username: <%= ENV.fetch("PGUSER", "prp-e") %>
+  password: <%= ENV.fetch("PGPASSWORD", "").inspect %>
+
+development:
+  <<: *local
+  database: activitypub_in_rails_development
+
+test:
+  <<: *local
+  database: activitypub_in_rails_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
